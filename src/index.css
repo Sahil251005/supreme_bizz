@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100dvh;
+    background-color: #0F1F18;
+    color: #F2F5F0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Ensure native inputs/selects match dark botanical theme */
+  select option {
+    background-color: #13261E;
+    color: #F2F5F0;
+  }
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.glass-card {
+  background-color: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}

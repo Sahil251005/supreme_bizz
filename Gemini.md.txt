@@ -1,0 +1,18 @@
+# supreme_bizz — Project Rules
+
+## Tech Stack (100% Free)
+- React + TypeScript (strict mode) + Vite + Tailwind CSS + `vite-plugin-pwa`
+- Local offline DB: `dexie` (IndexedDB)
+- Cloud sync & auth: `@supabase/supabase-js` (Free Tier)
+- QR Code: `qrcode.react` (UPI deep-link generation)
+- Icons: `lucide-react`
+
+## Core Product Rules
+1. **Project Name:** Use `supreme_bizz` everywhere (package name, PWA manifest name, app header, and default shop label).
+2. **Roles:** Strict separation between `owner` (full CRUD, billing, stock, purchase log, marking payments) and `customer` (read-only view of their own bills, payment history, and UPI QR).
+3. **Whole-Count Variants:** Quantities are always integers (pieces), even when variant labels are `1 L`, `1/2 L`, `500 g`, etc.
+4. **Flat Rupee Discount:** Discount on a bill is entered strictly in ₹ (flat amount), never percentage. Do not calculate or show profit/margin.
+5. **Partial Payments:** Every bill supports `unpaid`, `partial`, or `paid`. Each payment appends a row to `payment_history`, updates `paid_amount`, and computes `balance_amount = final_amount - paid_amount`. Only the owner can mark a bill Paid or record a Partial payment.
+6. **Single-Language Toggle:** Support `en` (English) and `mr` (Marathi). Render strictly ONE language at a time—never display both side-by-side.
+7. **Offline-First & Idempotent Sync:** Every bill, payment, and purchase writes to IndexedDB first with a unique `client_sync_id` UUID, updates UI immediately, and syncs to Supabase automatically when `navigator.onLine` is true.
+8. **Mobile UX:** Design for `390x844` mobile viewport using `100dvh`, `env(safe-area-inset-*)`, and touch targets >= 44px.
